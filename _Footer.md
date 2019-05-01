@@ -1,0 +1,1 @@
+![logo](https://github.com/AnSyn/ansyn/blob/master/src/app/@ansyn/ansyn/assets/logo.svg)
