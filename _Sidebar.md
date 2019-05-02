@@ -5,4 +5,4 @@
 
 ***
 ### Packages
-* [Imagery](https://github.com/AnSyn/ansyn/wiki/Imagery Package)
+* [Imagery](https://github.com/AnSyn/ansyn/wiki/Imagery-Package)
