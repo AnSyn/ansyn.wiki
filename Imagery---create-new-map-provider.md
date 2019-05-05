@@ -103,7 +103,6 @@ declare const Cesium: any;
   deps: [CesiumProjectionService]
 })
 export class CesiumMap extends BaseImageryMap<any> {
- mapObject: any;
  element: HTMLElement;
  _moveEndListener;
 
@@ -421,3 +420,16 @@ ImageryModule.provide({
 #### Step 8
 change our Settings.mapType prop in `app.component.ts` to `CesiumMap`
 
+#### Step 9
+in `angular.json` file add to `projects.YOUR_PROJECT_NAME.architect.build.options.assets` this object
+```json
+{
+    "glob": "**/*",
+    "input": "node_modules/cesium/Build/Cesium",
+     "output": "/assets/Cesium"
+},
+```
+and to `projects.YOUR_PROJECT_NAME.architect.build.options.scripts` the string
+`"node_modules/cesium/Build/Cesium/Cesium.js"`
+
+you may need to rebuild you project.
