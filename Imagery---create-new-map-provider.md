@@ -66,7 +66,6 @@ create a new file `cesium/cesium-layer.ts` and edit it content to:
 ```typescript
 
 export enum ISceneMode {
-  COLUMBUS_VIEW = 'COLUMBUS_VIEW',
   MORPHING = 'MORPHING',
   SCENE2D = 'SCENE2D',
   SCENE3D = 'SCENE3D'
@@ -331,9 +330,6 @@ initListeners() {
 
   getCesiumSceneMode(sceneMode: ISceneMode): any {
     switch (sceneMode) {
-      case ISceneMode.COLUMBUS_VIEW: {
-        return Cesium.SceneMode.COLUMBUS_VIEW;
-      }
       case ISceneMode.MORPHING: {
         return Cesium.SceneMode.MORPHING;
       }
