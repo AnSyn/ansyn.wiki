@@ -15,13 +15,16 @@ This module include 3 metadata:
 
 # Maps
 define the Map container our web app will use.<br>
-`@ansyn/ol` give us an Imagery map based on Open Layers maps.
+`@ansyn/ol` give us an Imagery map based on Open Layers maps.<br>
+[see the tutorial](https://github.com/AnSyn/ansyn/wiki/Imagery---create-new-map-provider) on how to create your own map.
 
 # MapSourceProviders
  define the map source for display the world map
 `@ansyn/ol` provide us number of sources:
 1. `BING`
 2. `OSM`
+3. `ESRI_4326`
+4. `TileWMS`
 
 # Plugins
 define the plugins we can use with our map.<br>
