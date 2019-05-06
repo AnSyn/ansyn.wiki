@@ -239,3 +239,5 @@ ImageryModule.provide({
 #### Step 6
 change our Settings.mapType prop in `app.component.ts` to `CesiumMap`
 
+you should be see something like this
+[[images/screenshotCesium.png]]
