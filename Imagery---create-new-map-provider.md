@@ -6,207 +6,80 @@ let's create a new map provider that we can supply to our imagery module.
 ## Create our new provider
 ### we create a new map provider for Cesium with OSM source provider
 #### Step 1
-Create a new directory called `cesium`
+we need to add Cesium to our build.<br>
+go to your `angluar.json` file add do to following:
+* add to `projects.YOUR_PROJECT_NAME.architect.build.options.assets` array this object
+```json
+{
+    "glob": "**/*",
+    "input": "node_modules/cesium/Build/Cesium",
+     "output": "/assets/Cesium"
+},
+```
+* add to `projects.YOUR_PROJECT_NAME.architect.build.options.scripts` the string
+`"node_modules/cesium/Build/Cesium/Cesium.js"`
+
 #### Step 2
-create a new file `cesium/cesium-projection.service.ts` and inside do the following:
-```typescript
-import { Injectable } from '@angular/core';
-import { BaseImageryMap, CommunicatorEntity, ProjectionService } from '@ansyn/imagery';
-import { Observable, of } from 'rxjs';
-import { FeatureCollection, GeometryObject, Point } from 'geojson';
+Create a new directory called `cesium`
 
-@Injectable({
-  providedIn: 'root'
-})
-export class CesiumProjectionService extends ProjectionService  {
-
-  projectAccurately(point: Point, map: BaseImageryMap): Observable<Point> {
-    return this.projectApproximately(point, map);
-  }
-
-  projectAccuratelyToImage<Position>(point: Point, map: BaseImageryMap): Observable<Point> {
-    return of(point);
-  }
-
-  projectApproximatelyToImage<olGeometry>(point: Point, map: BaseImageryMap): Observable<Point> {
-    return of(point);
-  }
-
-  projectApproximately(point: Point, map: BaseImageryMap): Observable<Point> {
-    return of(point);
-  }
-
-  projectApproximatelyFromProjection(point: Point, sourceProjection: string, destProjection: string): Observable<Point> {
-    return of(point);
-  }
-
-  projectCollectionAccuratelyToImage(featureCollection: any, map: BaseImageryMap): Observable<any> {
-    return this.projectCollectionApproximatelyToImage(featureCollection, map);
-  }
-
-  projectCollectionAccurately(features: any, map: BaseImageryMap): Observable<any> {
-    return this.projectCollectionApproximately(features, map);
-  }
-
-  projectCollectionApproximatelyToImage<olFeature>(featureCollection: any, map: BaseImageryMap): Observable<any> {
-    return of(featureCollection);
-  }
-
-  projectCollectionApproximately<olFeature>(features: FeatureCollection<GeometryObject> | any, map: BaseImageryMap): Observable<any> {
-    return of(features);
-  }
-
-  getProjectionProperties(communicator: CommunicatorEntity, annotationLayer: any, feature: any, overlay: any): Object {
-    return undefined;
-  }
-}
-```
 #### Step 3
-create a new file `cesium/cesium-layer.ts` and edit it content to:
+create a new file `cesium/cesium-OSM-source-proveider.ts` and copy the following code to it:
 ```typescript
-
-export enum ISceneMode {
-  MORPHING = 'MORPHING',
-  SCENE2D = 'SCENE2D',
-  SCENE3D = 'SCENE3D'
-}
-
-export class CesiumLayer {
-  constructor(public layer: any,
-              public mapProjection: any = null,
-              public terrainProvider: any = null,
-              public sceneMode: ISceneMode = ISceneMode.SCENE2D,
-              public removePrevLayers = false) {
-
-  }
-}
-```
-#### Step 4
-create a new file `cesium/cesium-map.ts` and inside do the following:
-1. declare on a const name `Cesium`.
-2. create class `CesiumMap` that inherit from BaseImageryMap and decorate it with `@ImageryMap`.
-3. inherit all the functions from BaseImageryMap.
-4. declare on 3 class variables `mapObject` `element` `_moveEndListener`
-5. inject CesiumProjectionService inside theconstructor and declare it in deps
-your `cesium/cesium-map.ts` file should look like this:
-```typescript
-import {BaseImageryMap, ImageryMap, ImageryMapExtent, ImageryMapPosition} from '@ansyn/imagery';
-import {GeoJsonObject, Point} from 'geojson';
-import {CesiumProjectionService} from './cesium-projection.service';
-import {Observable} from 'rxjs';
-
-declare const Cesium: any;
-
-@ImageryMap({
-  mapType: 'CesiumMap',
-  deps: [CesiumProjectionService]
-})
-export class CesiumMap extends BaseImageryMap<any> {
- element: HTMLElement;
- _moveEndListener;
-
- constructor(protected projectionService: CesiumProjectionService) {
-    super();
-  }
-  initMap(element: HTMLElement, shadowNorthElement: HTMLElement, shadowDoubleBufferElement: HTMLElement, layer?: any, position?: ImageryMapPosition)
-    : Observable<boolean> {
-    return undefined;
-  }
- getCenter(): Observable<Point> {
-    return undefined;
-  }
-
- setCenter(center: Point, animation: boolean): Observable<boolean> {
-    return undefined;
-  }
-  resetView(layer: any, position: ImageryMapPosition, extent?: ImageryMapExtent, useDoubleBuffer?: boolean): Observable<boolean> {
-    return undefined;
-  }
-  addGeojsonLayer(data: GeoJsonObject): any {
-  }
-
-  addLayer(layer: any): void {
-  }
-
-  addLayerIfNotExist(layer: any): any {
-  }
-
-  dispose(): void {
-  }
-
-  getLayers(): any[] {
-    return [];
-  }
-
-  getPosition(): Observable<ImageryMapPosition> {
-    return undefined;
-  }
-
-  getRotation(): number {
-    return 0;
-  }
-
-  removeLayer(layer: any): void {
-  }
-
-  setPosition(position: ImageryMapPosition): Observable<boolean> {
-    return undefined;
-  }
-
-  setRotation(rotation: number): void {
-  }
-
-  toggleGroup(groupName: string, newState: boolean): any {
-  }
-
-  updateSize(): void {
-  }
-
-}
-```
-
-#### Step 5
-create a new file `cesium/cesium-OSM-source-proveider.ts` and inside do the following:
-1. declare on a const name `Cesium`.
-2. create class that inherit from BaseMapSourceProvider and decorate it with `@ImageryMapSource`
-3. implement the `create` function with the following
-``` typescript
-protected create(metaData: any): Promise<any> {
-		const cesiumOsmLayer = Cesium.createOpenStreetMapImageryProvider({ url: 'https://a.tile.openstreetmap.org/' });
-		const layer = new CesiumLayer(cesiumOsmLayer);
-		return Promise.resolve(layer);
-	}
-```
-your `cesium/cesium-OSM-source-proveider.ts` file should look like this:
-```typescript
-import { BaseMapSourceProvider, ImageryMapSource, IBaseImageryMapConstructor} from '@ansyn/imagery';
-import {CesiumLayer} from './cesium-layer';
+import { BaseMapSourceProvider, ImageryMapSource, IBaseImageryMapConstructor, IMapSettings } from '@ansyn/imagery';
 import {CesiumMap} from './cesium-map';
-
 declare const Cesium: any;
-
 @ImageryMapSource({
   supported: [CesiumMap],
   sourceType: 'OSM'
 })
 export class CesiumOsmSourceProvider extends BaseMapSourceProvider {
-  readonly supported: IBaseImageryMapConstructor[];
 
   protected create(metaData: any): Promise<any> {
-    const cesiumOsmLayer = Cesium.createOpenStreetMapImageryProvider({ url: 'https://a.tile.openstreetmap.org/' });
-    const layer = new CesiumLayer(cesiumOsmLayer);
-    return Promise.resolve(layer);
+    const cesiumOsmLayer = Cesium.createOpenStreetMapImageryProvider();
+    return Promise.resolve(cesiumOsmLayer);
   }
+
 }
 ```
-#### Step 6
-update the following functions inside `cesium/cesium-map.ts`:
+#### Step 4
+create a new file `cesium/cesium-map.ts` and copy the following code to it:
 ```typescript
-initMap(element: HTMLElement, shadowElement: HTMLElement, shadowDoubleBufferElement: HTMLElement, layer: any, position?: ImageryMapPosition): Observable<boolean> {
-   this.element = element;
-   return this.resetView(layer, position);
-}
-getCenter(): Observable<Point> {
+import {BaseImageryMap, ImageryMap, ImageryMapExtent, ImageryMapPosition} from '@ansyn/imagery';
+import {feature, featureCollection, geometry} from '@turf/turf';
+import {GeoJsonObject, Point, Polygon} from 'geojson';
+import {Observable, of} from 'rxjs';
+import {mergeMap} from 'rxjs/operators';
+
+declare const Cesium: any;
+Cesium.buildModuleUrl.setBaseUrl('assets/Cesium/');
+export const toDegrees = (radians: number): number => {
+  return radians * 180 / Math.PI;
+};
+
+@ImageryMap({
+  mapType: 'CesiumMap',
+  deps: []
+})
+export class CesiumMap extends BaseImageryMap<any> {
+  element: HTMLElement;
+  mapObject: any;
+
+  initMap(element: HTMLElement, shadowNorthElement: HTMLElement, shadowDoubleBufferElement: HTMLElement, layer?: any, position?: ImageryMapPosition): Observable<boolean> {
+    this.element = element;
+    return this.resetView(layer, position);
+  }
+
+  resetView(layer: any, position: ImageryMapPosition, extent?: ImageryMapExtent): Observable<boolean> {
+    if (!this.mapObject) {
+      return this.createMapObject(layer).pipe(
+        mergeMap((isReady) => {
+          return this.setOrFit(position, extent);
+        }));
+    }
+    this.setOrFit(position, extent);
+  }
+
+  getCenter(): Observable<Point> {
     const viewer = this.mapObject;
     const windowPosition = new Cesium.Cartesian2(viewer.container.clientWidth / 2, viewer.container.clientHeight / 2);
     const pickRay = viewer.scene.camera.getPickRay(windowPosition);
@@ -220,130 +93,40 @@ getCenter(): Observable<Point> {
     };
     return of(point);
   }
-setCenter(center: Point, animation: boolean): Observable<boolean> {
-    const currentPosition = this.mapObject.camera.positionCartographic;
 
+  setCenter(center: Point, animation: boolean): Observable<boolean> {
+    const currentPosition = this.mapObject.camera.positionCartographic;
     const extentFeature = feature(center);
     const collection: any = featureCollection([extentFeature]);
-    return this.projectionService.projectCollectionAccuratelyToImage(collection, this).pipe(
-      map((geoJsonFeature: any) => {
-        const geoJsonCenter = geoJsonFeature.features[0].geometry.coordinates;
-        this.mapObject.camera.flyTo({
-          destination: Cesium.Cartesian3.fromDegrees(geoJsonCenter[0], geoJsonCenter[1], currentPosition.height)
-        });
-        return true;
-      })
-    );
-  }
-resetView(layer: CesiumLayer, position: ImageryMapPosition, extent?: ImageryMapExtent): Observable<boolean> {
-		if (!this.mapObject || (layer.mapProjection && this.mapObject.scene.mapProjection.projectionName !== layer.mapProjection.projectionName)) {
-			return this.createMapObject(layer).pipe(
-				mergeMap((isReady) => {
-					if (extent) {
-						return this.fitToExtent(extent);
-					}
-					return this.setPosition(position);
-				}))
-		}
-		;
-
-		// else
-		const imageryLayers = this.mapObject.imageryLayers;
-
-		if (layer.removePrevLayers) {
-			imageryLayers.removeAll(false);
-		}
-
-		imageryLayers.addImageryProvider(layer.layer);
-		if (layer.terrainProvider) {
-			this.mapObject.terrainProvider = layer.terrainProvider;
-		}
-
-		if (layer.sceneMode) {
-			let cesiumSceneMode = this.getCesiumSceneMode(layer.sceneMode);
-			this.mapObject.scene.mode = cesiumSceneMode;
-		}
-
-		if (extent) {
-			return this.fitToExtent(extent);
-		}
-		return this.setPosition(position);
-	}
-public dispose() {
-		this.removeAllLayers();
-		this.internalDestroyCesium();
-	}
-
-initListeners() {
-    this._moveEndListener = () => {
-      this.getPosition().pipe(take(1)).subscribe(position => {
-        if (position) {
-          this.positionChanged.emit(position);
-        }
-      });
-    };
-
-    this.mapObject.camera.moveEnd.addEventListener(this._moveEndListener);
+    const geoJsonCenter = collection.features[0].geometry.coordinates;
+    this.mapObject.camera.flyTo({
+      destination: Cesium.Cartesian3.fromDegrees(geoJsonCenter[0], geoJsonCenter[1], currentPosition.height)
+    });
+    return of(true);
   }
 
-  createMapObject(layer: CesiumLayer): Observable<boolean> {
-    let cesiumSceneMode = this.getCesiumSceneMode(layer.sceneMode);
+  getRotation(): number {
+    return NaN;
+  }
+
+  createMapObject(layer: any): Observable<boolean> {
     if (this.mapObject) {
-      if (!layer.sceneMode) {
-        cesiumSceneMode = this.mapObject.scene.mode;
-      }
       this.internalDestroyCesium();
     }
-
-    if (layer.mapProjection) {
-      return fromPromise(layer.mapProjection.readyPromise).pipe(
-        map(() => {
-          const viewer = new Cesium.Viewer(this.element, {
-            mapProjection: layer.mapProjection,
-            sceneMode: cesiumSceneMode,
-            imageryLayers: [layer.layer],
-            baseLayerPicker: true
-          });
-
-          viewer.scene.globe.baseColor = Cesium.Color.BLACK;
-          this.mapObject = viewer;
-          this.mapObject.imageryLayers.addImageryProvider(layer.layer);
-          this.initListeners();
-          return true;
-        })
-      );
-    } else {
-      const viewer = new Cesium.Viewer(this.element, {
-        sceneMode: cesiumSceneMode,
-        imageryLayers: [layer.layer],
-        baseLayerPicker: true
-      });
-
-      // Set the global imagery layer to fully transparent and set the globe's base color to black
-      // const baseImageryLayer = viewer.imageryLayers.get(0);
-      // baseImageryLayer.alpha = 0.0;
-      viewer.scene.globe.baseColor = Cesium.Color.BLACK;
-      this.mapObject = viewer;
-      return of(true);
-    }
+    const viewer = new Cesium.Viewer(this.element, {
+      imageryLayers: [layer.layer],
+      baseLayerPicker: true
+    });
+    viewer.scene.globe.baseColor = Cesium.Color.BLACK;
+    this.mapObject = viewer;
+    return of(true);
   }
 
-  getCesiumSceneMode(sceneMode: ISceneMode): any {
-    switch (sceneMode) {
-      case ISceneMode.MORPHING: {
-        return Cesium.SceneMode.MORPHING;
-      }
-      case ISceneMode.SCENE2D: {
-        return Cesium.SceneMode.SCENE2D;
-      }
-      case ISceneMode.SCENE3D: {
-        return Cesium.SceneMode.SCENE3D;
-      }
-      default: {
-        console.warn('un supported scene mode ', sceneMode);
-        return Cesium.SceneMode.SCENE2D;
-      }
+  setOrFit(position: ImageryMapPosition, extent?: ImageryMapExtent) {
+    if (extent) {
+      return this.fitToExtent(extent);
     }
+    return this.setPosition(position);
   }
 
   _imageToGround({x, y}: { x: number, y: number }) {
@@ -362,30 +145,70 @@ initListeners() {
   internalSetPosition(extentPolygon: Polygon): Observable<boolean> {
     const extentFeature = feature(extentPolygon);
     const collection: any = featureCollection([extentFeature]);
-    return this.projectionService.projectCollectionAccuratelyToImage(collection, this).pipe(
-      map((geoJsonFeature: any) => {
-        const geoJsonExtent = geoJsonFeature.features[0].geometry;
-        const rec = [...geoJsonExtent.coordinates[0][0], ...geoJsonExtent.coordinates[0][2]];
-        this.mapObject.camera.setView({
-          destination: Cesium.Rectangle.fromDegrees(...rec)
-        });
-        return true;
-      })
-    );
+    const geoJsonExtent = collection.features[0].geometry;
+    const rec = [...geoJsonExtent.coordinates[0][0], ...geoJsonExtent.coordinates[0][2]];
+    this.mapObject.camera.setView({
+      destination: Cesium.Rectangle.fromDegrees(...rec)
+    });
+    return of(true);
   }
 
   internalDestroyCesium() {
     if (this.mapObject) {
-      this.mapObject.camera.moveEnd.removeEventListener(this._moveEndListener);
       this.mapObject.destroy();
     }
   }
-removeAllLayers(): void {
 
+  public dispose() {
+    this.internalDestroyCesium();
   }
 
+  setPosition(position: ImageryMapPosition): Observable<boolean> {
+    const {extentPolygon} = position;
+    return this.internalSetPosition(extentPolygon);
+  }
+
+  getPosition(): Observable<ImageryMapPosition> {
+    try {
+      const {height, width} = this.mapObject.canvas;
+      const topLeft = this._imageToGround({x: 0, y: 0});
+      const topRight = this._imageToGround({x: width, y: 0});
+      const bottomRight = this._imageToGround({x: width, y: height});
+      const bottomLeft = this._imageToGround({x: 0, y: height});
+      const extentPolygon = <Polygon>geometry('Polygon', [[topLeft, topRight, bottomRight, bottomLeft, topLeft]]);
+      return of({extentPolygon});
+    } catch (error) {
+      return of(null);
+    }
+  }
+
+  addGeojsonLayer(data: GeoJsonObject): any {
+  }
+
+  addLayer(layer: any): void {
+  }
+
+  addLayerIfNotExist(layer: any): any {
+  }
+
+  getLayers(): any[] {
+    return [];
+  }
+
+  removeLayer(layer: any): void {
+  }
+
+  setRotation(rotation: number): void {
+  }
+
+  toggleGroup(groupName: string, newState: boolean): any {
+  }
+
+  updateSize(): void {
+  }
+}
 ```
-#### Step 7
+#### Step 5
 replace the provider inside ImageryModule in `app.module.ts`
 ```typescript
 ...
@@ -413,19 +236,6 @@ ImageryModule.provide({
   ]
 ...
 ```
-#### Step 8
+#### Step 6
 change our Settings.mapType prop in `app.component.ts` to `CesiumMap`
 
-#### Step 9
-in `angular.json` file add to `projects.YOUR_PROJECT_NAME.architect.build.options.assets` this object
-```json
-{
-    "glob": "**/*",
-    "input": "node_modules/cesium/Build/Cesium",
-     "output": "/assets/Cesium"
-},
-```
-and to `projects.YOUR_PROJECT_NAME.architect.build.options.scripts` the string
-`"node_modules/cesium/Build/Cesium/Cesium.js"`
-
-you may need to rebuild you project.
