@@ -1,3 +1,9 @@
 Examples how to use us:
-* [Imagery Implementation](https://github.com/AnSyn/imagery-implementation) - Show how to create a Map web app.
-* [Ansyn Implementation](https://github.com/AnSyn/angular-ansyn-implementation) - Full use of the api.
+# Imagery Implementation
+##### Show how to create a Map web app
+* [code](https://github.com/AnSyn/imagery-implementation/tree/master/src)
+* [live example](https://ansyn.github.io/imagery-implementation/)
+# Ansyn Implementation
+##### Full use of the api
+* [code](https://github.com/AnSyn/angular-ansyn-implementation/tree/master/src)
+* [live example](https://ansyn.github.io/angular-ansyn-implementation/)
