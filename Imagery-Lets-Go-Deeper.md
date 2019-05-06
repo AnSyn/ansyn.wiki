@@ -14,7 +14,7 @@ This module include 3 metadata:
 3. [ plugins](https://github.com/AnSyn/ansyn/wiki/Imagery-plugins)- provide our map plugins to use.
 
 # Maps
-define the Map container our web app will use.
+define the Map container our web app will use.<br>
 `@ansyn/ol` give us an Imagery map based on Open Layers maps.
 
 # MapSourceProviders
