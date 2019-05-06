@@ -43,4 +43,4 @@ The `MAP_NAME` is the same we provide to the imageryModule maps.<br>
 The `MAP_SOURCE_PROVIDER` is the name of the mapSourceProviders we provide to imageryModule.
 ### MAP_SOURCE_PROVIDERS_CONFIG
 provide config for our source providers. <br>
-[see list](source-provider) of the configs for each source provider.
+[see list](MAP-SOURCE-PROVIDERS-CONFIG) of the configs for each source provider.
