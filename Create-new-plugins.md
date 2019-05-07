@@ -86,9 +86,10 @@ import {BaseImageryMap, BaseImageryPlugin, ImageryMapPosition, ImageryPlugin} fr
 export class CenterMarkerPlugin extends BaseImageryPlugin {
 ...
 onInit() {
-    this.communicator.positionChanged.subscribe((position: ImageryMapPosition) => {
-      this.tryDrawCenter();
-    });
+    this.communicator.positionChanged.pipe(
+      debounceTime(500),
+      tap(this.tryDrawCenter.bind(this))
+      ).subscribe();
   }
 ...
 }
@@ -105,5 +106,24 @@ ImageryModule.provide({
     }),
   ],
 ...
+```
+
+## Step 7 
+If we run our app we see that we only draw the icon but it never remove,<br>
+let update our plugin to draw only one icon<br>
+add the following to your `center-marker.plugins.ts` file:
+```typescript
+export class CenterMarkerPlugins extends BaseImageryPlugin {
+ private tryDrawCenter(){
+   this.tryDeleteCenter();
+  ...
+}
+ private tryDeleteCenter() {
+    if (this._existingLayer) {
+      this.communicator.removeLayer(this._existingLayer);
+      this._existingLayer = null;
+    }
+  }
+}
 ```
 
