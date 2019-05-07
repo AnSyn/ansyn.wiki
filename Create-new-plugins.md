@@ -95,5 +95,15 @@ onInit() {
 ```
 
 ## Step 6
-declare on your plugins 
+declare on your plugins in `app.module.ts`
+```typescript
+...
+ImageryModule.provide({
+      maps: [OpenLayersMap],
+      plugins: [CenterMarkerPlugins],
+      mapSourceProviders: [OpenLayerOSMSourceProvider]
+    }),
+  ],
+...
+```
 
