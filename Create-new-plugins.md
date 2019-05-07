@@ -4,6 +4,7 @@ it's a simple plugin that draw an icon on the center of the map on each move.
 Create a directory named `plugins`
 
 ## Step 2
+The most importent thing in a plugin is that he inherit from `BaseImageryPlugin` and have the `@ImageryPlugin` declaration<br>
 Create file called `center-marker.plugins.ts` and paste the following text into it:
 ```typescript
 import {BaseImageryPlugin, ImageryPlugin} from '@ansyn/imagery';
