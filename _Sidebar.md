@@ -6,4 +6,5 @@
 ***
 ### Packages
 * [Imagery](https://github.com/AnSyn/ansyn/wiki/Imagery-Package)
-   * [create new map provider](https://github.com/AnSyn/ansyn/wiki/Imagery---create-new-map-provider)
+ * [Imagery in deep](https://github.com/AnSyn/ansyn/wiki/Imagery-Lets-Go-Deeper)
+ * [create new map provider](https://github.com/AnSyn/ansyn/wiki/Imagery---create-new-map-provider)
