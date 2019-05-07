@@ -53,4 +53,4 @@ providers: [
 
 ## MAP_SORUCE_PROVIDERS_CONFIG
  Pass necessaries config for our source provider
- [see a list of ol source provider and their config](https://github.com/AnSyn/ansyn/wiki/OL-MAP-SOURCE-PROVIDERS-CONFIG) 
+ [see list of ol source provider and their config](https://github.com/AnSyn/ansyn/wiki/OL-MAP-SOURCE-PROVIDERS-CONFIG) 
