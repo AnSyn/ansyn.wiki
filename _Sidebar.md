@@ -8,3 +8,4 @@
 * [Imagery](https://github.com/AnSyn/ansyn/wiki/Imagery-Package)
   * [Imagery in deep](https://github.com/AnSyn/ansyn/wiki/Imagery-Lets-Go-Deeper)
   * [create new map provider](https://github.com/AnSyn/ansyn/wiki/Imagery---create-new-map-provider)
+  * [create new plugin](https://github.com/AnSyn/ansyn/wiki/Create-new-plugins)
