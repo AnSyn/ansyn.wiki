@@ -9,5 +9,5 @@
   * [Imagery in deep](https://github.com/AnSyn/ansyn/wiki/Imagery-Lets-Go-Deeper)
   * [Imagery Settings](https://github.com/AnSyn/ansyn/wiki/Setting)
   * [create new map provider](https://github.com/AnSyn/ansyn/wiki/Imagery---create-new-map-provider)
-  * [create new plugin](https://github.com/AnSyn/ansyn/wiki/Create-new-plugins)
 * [OL](https://github.com/AnSyn/ansyn/wiki/Ol-Package)
+  * [create new plugin](https://github.com/AnSyn/ansyn/wiki/Create-new-plugins)
