@@ -26,3 +26,31 @@ define the Map container our web app will use.<br>
 define the plugins we can use with our map.<br>
 `@ansyn/ol` provide us an AnnotationsVisualizer plugin for draw annotations on the map.<br>
 [click here](https://github.com/AnSyn/ansyn/wiki/Create-new-plugins) to learn how to create a new plugins.
+
+# Providers
+The `Imagery module` has number of config that must be define we pass them in our root module.<br>
+let's look inside our `app.module.ts` we see something like this:
+```typescript
+providers: [
+    {
+      provide: MAP_PROVIDERS_CONFIG,
+      useValue: {
+        openLayersMap: {
+          defaultMapSource: 'OSM'
+        }
+      }
+    },
+    {
+      provide: MAP_SOURCE_PROVIDERS_CONFIG,
+      useValue: {
+        OSM: {}
+      }
+    }
+  ]
+```
+## MAP_PROVIDERS_CONFIG
+ Tell our app in which map we use in what our default source provider it must be according to what we provide to our imagery module.
+
+## MAP_SORUCE_PROVIDERS_CONFIG
+ Pass necessaries config for our source provider
+ [see a list of ol source provider and their config](https://github.com/AnSyn/ansyn/wiki/OL-MAP-SOURCE-PROVIDERS-CONFIG) 
