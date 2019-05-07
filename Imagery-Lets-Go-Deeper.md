@@ -28,4 +28,5 @@ define the Map container our web app will use.<br>
 
 # Plugins
 define the plugins we can use with our map.<br>
-`@ansyn/ol` provide us an AnnotationsVisualizer plugin for draw annotations on the map.
+`@ansyn/ol` provide us an AnnotationsVisualizer plugin for draw annotations on the map.<br>
+[click here](https://github.com/AnSyn/ansyn/wiki/Create-new-plugins) to learn how to create a new plugins.
