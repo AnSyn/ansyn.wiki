@@ -114,7 +114,7 @@ export class CesiumMap extends BaseImageryMap<any> {
       this.internalDestroyCesium();
     }
     const viewer = new Cesium.Viewer(this.element, {
-      imageryLayers: [layer.layer],
+      imageryLayers: [layer],
       baseLayerPicker: true
     });
     viewer.scene.globe.baseColor = Cesium.Color.BLACK;
