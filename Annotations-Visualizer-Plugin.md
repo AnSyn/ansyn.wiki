@@ -1,0 +1,1 @@
+The Annotations visualizer plugin give us the ability to draw an annotation on our map
