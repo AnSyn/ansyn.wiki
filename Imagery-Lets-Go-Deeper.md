@@ -23,8 +23,8 @@ define the Map container our web app will use.<br>
 4. `TileWMS`
 
 ## Plugins
-define the plugins we can use with our map.<br>
-`@ansyn/ol` provide us an AnnotationsVisualizer plugin for draw annotations on the map.<br>
+Define the plugins we can use with our map.<br>
+`@ansyn/ol` provide us an [AnnotationsVisualizer](https://github.com/AnSyn/ansyn/wiki/Annotation-Visualizer) plugin for draw annotations on the map.<br>
 [click here](https://github.com/AnSyn/ansyn/wiki/Create-new-plugins) to learn how to create a new plugins.
 
 # Providers
