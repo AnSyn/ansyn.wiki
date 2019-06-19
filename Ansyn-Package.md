@@ -1,17 +1,30 @@
+{::options parse_block_html="true" /}
 # Install
 ```bash
 npm i @ansyn/ansyn
 ```
-The `@ansyn/ansyn` package, provide us the `AnsynApi` service that we could be inject to our app.
+The `@ansyn/ansyn` package, is the core of our application.
+`Ansyn` app comes with a built-in coniguration that we can change in 2 ways:
+1. By changing the configuration inside `confd/templates/production.tmpl` file
+2. By creating an object that overrides our config and pass it to `fetchConfigProviders` function before the app loading.
+<br>[configuration]() that can be changed
+
 
 # AnsynApi
-The ansynApi comes with numerous functions for manipulate our map
+`Ansyn` provides us with the injectible `AnsynApi` service,
+this service provide us a simple way to manipulate the `Ansyn` component.
 
 ## AnsynApi functions
 
-* `changeMapLayout(layout)` - change the layout of the maps, `layout` could be one of the follow: `layout1`,`layout2`,`layout3`,`layout4`,`layout5`,`layout6`
+* `changeMapLayout(layout)` - change the layout of the maps, `layout` could be one of the follow: 
+  * `layout1` - show one map.
+  * `layout2` - show 2 maps side by side horizontally.
+  * `layout3` - show 2 maps side by side vertically.
+  * `layout4` - show 3 maps, one on left and 2 smaller on the right vertically.
+  * `layout5` - show 3 maps one on top and 2 smaller on bottom horizontally.
+  * `layout6` - show 4 maps.
 
-* `setAnnotations(features)` - draw the annotations on the map, `features` is the same as the [Annotation Features]()
+* `setAnnotations(features)` - draw the annotations on the map. [click here]() for more details on the features object.
 
 * `deleteAllAnnotations()` - clear all the annotations from the map.
 
