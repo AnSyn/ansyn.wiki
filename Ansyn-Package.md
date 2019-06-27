@@ -24,7 +24,7 @@ this service provide us a simple way to manipulate the `Ansyn` component.
   * `layout5` - show 3 maps one on top and 2 smaller on bottom horizontally.
   * `layout6` - show 4 maps.
 
-* `setAnnotations(features)` - draw the annotations on the map. [click here]() for more details on the features object.
+* `setAnnotations(features)` - draw the annotations on the map. [click here](https://github.com/AnSyn/ansyn/wiki/Annotations-Features) for more details on the features object.
 
 * `deleteAllAnnotations()` - clear all the annotations from the map.
 
