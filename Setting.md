@@ -2,25 +2,18 @@ when we use the `ansyn-imagery-view` tag we must pass him a settings object<br>
 the structure of this object is:
 ```typescript
 {
-    id: string;
+    id: string; // id for our map
     worldView: {
-       mapType: string;
-       sourceType: string;
+       mapType: string; // the name of our map.
+       sourceType: string; // the name of our source provider.
 };
     data: {
-      position: {
-        {
-          type: "Polygon";
-          coordinates: number[][];
-     }
-   }
+      position: MapPosition;
 }
     flags: {
         displayLayers?: boolean;
     };
 }
 ```
-* **id:** id for our map
-* **mapType:** the name of our map.
-* **sourceType:** the name of our source provider.
-* **coordinates:** an array of [lat, lng] that represent the polygon our map will open to.(first and last item must be the same)
+
+* more details about [MapPosition](https://github.com/AnSyn/ansyn/wiki/Map-position)
