@@ -1,6 +1,6 @@
-`{
-   projectedState: projection: {
-      code: 'the projection code';
-   };,
-   extentPolygon: a geoJson polygon
-}`
+{ <br>
+    `projectedState`:{ <br>
+`   `       projection: {code: 'the projection code' }<br>
+    },<br>
+    `extentPolygon`: a geoJson polygon<br>
+}
