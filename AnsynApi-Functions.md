@@ -69,7 +69,7 @@ return the [overlay](https://github.com/AnSyn/ansyn/wiki/Overlay) data currently
 string, the id of the map which from to get the overlay data or the active map if id not provide.
 
 ## `getMapPosition()`
-return the current [mapPosition]()
+return the current [mapPosition](https://github.com/AnSyn/ansyn/wiki/Map-position)
 
 ## `getOverlays()`
 return all the overlays currently on the timeline.
