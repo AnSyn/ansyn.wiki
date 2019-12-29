@@ -19,6 +19,12 @@ could be one of the follow:
 <br> `layout5` - show 3 maps one on top and 2 smaller on bottom horizontally.
 <br> `layout6` - show 4 maps.
 
+## `displayOverlay(overlay)`
+display the overlay on the map.
+### parameters:
+* #### overlay
+an [overlay](https://github.com/AnSyn/ansyn/wiki/Overlay) object
+
 ## `collapseMenu(collapse)`
 minimize/maximize the side menu
 ### parameters:
@@ -127,10 +133,5 @@ boolean, true to enable minimalist view, false to disable.
 ## `deleteAllAnnotations()`
 clear all the annotations from the map.
 
-## `displayOverlay(overlay)`
-display the overlay on the map.
-### parameters:
-* #### overlay
-an [overlay]() object
 
 [click for more information about geoJson object](https://en.wikipedia.org/wiki/GeoJSON)
