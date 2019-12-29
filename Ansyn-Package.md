@@ -13,6 +13,6 @@ The `@ansyn/ansyn` package, is the core of our application.
 # AnsynApi
 `Ansyn` provides us with the injectible `AnsynApi` service,
 this service provide us a simple way to manipulate the `Ansyn` component.
-read more about the [`AnsynApi` functions](https://github.com/AnSyn/ansyn/wik/AnsynApi-Functions).
+read more about the [`AnsynApi` functions](https://github.com/AnSyn/ansyn/wiki/AnsynApi-Functions).
 
 
