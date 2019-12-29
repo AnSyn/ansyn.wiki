@@ -63,7 +63,7 @@ string, the layer id to be show/hide
 boolean, true to show the layer, false to hide the layer.
 
 ## `getOverlayData(mapId)`
-return the overlay data currently display on the map with the mapId.
+return the [overlay](https://github.com/AnSyn/ansyn/wiki/Overlay) data currently display on the map with the mapId.
 ### parameters:
 * #### mapId
 string, the id of the map which from to get the overlay data or the active map if id not provide.
