@@ -13,3 +13,7 @@
   * [create new map provider](https://github.com/AnSyn/ansyn/wiki/Imagery---create-new-map-provider)
 * [OL](https://github.com/AnSyn/ansyn/wiki/Ol-Package)
   * [create new plugin](https://github.com/AnSyn/ansyn/wiki/Create-new-plugins)
+
+***
+#### for developer
+* [update icons](https://github.com/AnSyn/ansyn/wiki/How-to-update-icons)
