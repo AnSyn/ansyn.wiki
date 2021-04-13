@@ -1,10 +1,38 @@
-after we inject the AnsynApi service in our component we can use `ansynApi` functions for change things in out app.
-# AnsynApi Functions
+after we inject the AnsynApi service in our component we can use `ansynApi` functions for change things in our app.
+# Properties
+## activeMapId
+the id of the active map.
+## mapsEntities
+key-value from the map id to the [mapSettings](/AnSyn/ansyn/wiki/Map-Setting).
+## activeAnnotationLayer
+the active annotation [layer](/Ansyn/ansyn/wiki/layer).
+## defaultLayerId
+the id of the active annotation [layer](/Ansyn/ansyn/wiki/layer).
+## getMaps$
+Observable that emit the [maps](/AnSyn/ansyn/wiki/Map-Setting) as array.
+## onShadowMouseProduce$
+Observable that emit the position of the mouse on the map.
+## onSetLayoutSuccess$
+Observable that emit when the application layout was change.
+## getActiveCenter$
+Observable that emit when the center of the map is change from the search box or the go-to tool.
+# events
+### the api contain events that we can listen to. all the events are under ansynApi.events.{eventName}
+## onReady
+fire when the app is ready.(map was loaded)
+## overlaysLoadedSuccess
+fire when the overlays search was end. return array of [overlay](https://github.com/AnSyn/ansyn/wiki/Overlay) or false if there is no overlays.
+## displayOverlaySuccess
+fire when an overlay was loaded to the map. emit an 
+`{overlay: `[overlay](https://github.com/AnSyn/ansyn/wiki/Overlay)` | false,
+ mapId: the map id}`
+
+# Functions
 
 ## `goToPosition(point)`
 set the map position to the point coordinate
 ### parameters:
-**point** - a geoJson point
+**point** - a [geoJson point](https://tools.ietf.org/html/rfc7946#appendix-A.1)
 
 ## changeMapLayout(layout)
    change the layout of the maps
@@ -37,7 +65,7 @@ add the layer to app `data layers`
 <br>return the layer id.
 ### parameters:
 **layerName** - string, the display layer name <br>
-**layerData** - a geoJson FeatureCollection <br>
+**layerData** - a [geoJson FeatureCollection](https://tools.ietf.org/html/rfc7946#section-3.3) <br>
 **isEditable** - boolean, true if the layer could be editable, false otherwise.
 
 ## `removeLayer(layerId)`
@@ -60,7 +88,7 @@ return the [overlay](https://github.com/AnSyn/ansyn/wiki/Overlay) data currently
 return the current [mapPosition](https://github.com/AnSyn/ansyn/wiki/Map-position)
 
 ## `getOverlays()`
-return all the overlays currently on the timeline.
+return all the [overlays](https://github.com/AnSyn/ansyn/wiki/Overlay) currently on the timeline.
 
 ## `setAnnotations(features)`
 draw the annotations on the map.
@@ -70,36 +98,47 @@ draw the annotations on the map.
 ## `setOverlays(overlays)`
 put the overlays on the timeline status bar.
 ### parameters:
-**overlays** - an array of overlay
+**overlays** - an array of [overlays](https://github.com/AnSyn/ansyn/wiki/Overlay) 
 
 ## `setMapPositionByRadius(point, radius, search)`
 set the position of the map to `point` with `radius`
 ### parameters:
-**point** - a geoJson point. <br>
+**point** - a [geoJson point](https://tools.ietf.org/html/rfc7946#appendix-A.1). <br>
 **radius** - number, the radius in meters.<br>
 **search** - boolean, if true the app search for overlays in the position.
 
 ## `setMapPositionByRect(rect)`
 set the map position to the follow rect.
 ### parameters:
-**rect** - a geoJson polygon
+**rect** - a [geoJson polygon](https://tools.ietf.org/html/rfc7946#appendix-A.3)
 
-## `setRotation(degree, mapId)`
-rotate the map by degree
+## `setRotation(radian, mapId)`
+rotate the map by radian
 ### parameters:
-**degree** - a number between 0-360.<br>
+**degree** - a number between 0-2π<br>
 **mapId** - the id of the map to be rotate or the active map if not provide.
+
+## getRotation()
+get the map rotation in radian.
 
 ## `setOutSourceMouseShadow(geoPoint)`
 set a shadow mouse indicator on the `geoPoint` coordinate
 ### parameters:
-**geoPoint** - a geoJson point
+**geoPoint** - a [geoJson point](https://tools.ietf.org/html/rfc7946#appendix-A.1)
 
 ## `setOverlaysCriteria(criteria, radiusInMetersBuffer)`
 change the search criteria and apply a new search
 ### parameters:
 **criteria** - a [search criteria](https://github.com/AnSyn/ansyn/wiki/Search-Criteria) object.<br>
 **radiusInMetersBuffer** - number, radius to be add to the `region` criteria.
+
+## getOverlaysCriteria()
+Observable that emits when the search criteria was change.
+
+## getOverlayData()
+The overlay that display on the map, or undefined if no overlay was display
+### parameters:
+**mapId** - the id of the map to be rotate or the active map if not provide.
 
 ## setMinimalistViewMode(collapse)
 set the app to minimalist view
