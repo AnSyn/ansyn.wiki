@@ -15,4 +15,4 @@ with the following specific properties for each feature:
    undeletabel: boolean; // this annotation could be delete.
 }
 ```
-[click for more details about the style object](#Annotation-style)
+[click for more details about the style object](/AnSyn/ansyn/wiki/Annotation-style)
