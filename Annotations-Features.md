@@ -1,4 +1,4 @@
-The annotation *features* object is basically a [GeoJson FeatureCollection](http://wiki.geojson.org/GeoJSON_draft_version_6#FeatureCollection) object,
+The annotation *features* object is basically a [GeoJson FeatureCollection](https://tools.ietf.org/html/rfc7946#section-3.3) object,
 with the following specific properties for each feature:
 ```typescript
 {
