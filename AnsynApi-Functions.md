@@ -65,7 +65,7 @@ add the layer to app `data layers`
 <br>return the layer id.
 ### parameters:
 **layerName** - string, the display layer name <br>
-**layerData** - a [geoJson FeatureCollection](https://tools.ietf.org/html/rfc7946#section-3.3) <br>
+**layerData** - a [geoJson FeatureCollection](/AnSyn/ansyn/wiki/Annotations-Features) <br>
 **isEditable** - boolean, true if the layer could be editable, false otherwise.
 
 ## `removeLayer(layerId)`
