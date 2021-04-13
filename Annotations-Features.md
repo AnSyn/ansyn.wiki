@@ -3,7 +3,7 @@ with the following specific properties for each feature:
 ```typescript
 {
    id: string; // the id of the annotation.
-   style: object; //the style of the annotation. see (annotation style)(#Annotation-style) for more details. 
+   style: object; //the style of the annotation.
    showMeasures: boolean; // will show the annotaiton measure.
    label: {
       text: string; // the annotaiton label.
@@ -15,3 +15,4 @@ with the following specific properties for each feature:
    undeletabel: boolean; // this annotation could be delete.
 }
 ```
+[click for more details about the style object](#Annotation-style)
